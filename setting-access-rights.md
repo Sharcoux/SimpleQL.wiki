@@ -6,10 +6,22 @@ Moreover, the following rules can be provided:
 
 ### For each table:
 
- * **read** : Who can read the data of this table. This rule can be overwritten by column rules
- * **write** : Who can edit the data of this table. This rule can be overwritten by column rules
- * **create** : Who can create elements inside of this table
- * **delete** : Who can delete elements from this table
+ * **read** : Who can read the data of this table. This rule can be overwritten by column rules.
+ * **write** : Who can edit the data of this table. This rule can be overwritten by column rules.
+ * **create** : Who can create elements inside of this table.
+ * **delete** : Who can delete elements from this table.
+
+### For each column:
+
+ * **read** : Who can read the content of this column. This rule overwrite the table rule.
+ * **write** : Who can edit the data of this table. This rule overwrite the table rule.
+
+### For columns denoting an array:
+
+ * **read** : Who can read the data of this table. This rule overwrite the table rule.
+ * **write** : Who can edit the data of this table. This rule overwrite the table rule.
+ * **add** : Who can add elements inside of this column.
+ * **remove** : Who can remove elements from this column.
 
 ## Rules
 
