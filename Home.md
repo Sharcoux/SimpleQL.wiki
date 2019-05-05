@@ -11,5 +11,6 @@ npm install simple-ql -S
 ### Prepare your tables
 ### Setup access to your database (like MYSQL)
 ### Setting access rights
+### Adding plugins
 ### Create your tables
 ### Requesting your database
