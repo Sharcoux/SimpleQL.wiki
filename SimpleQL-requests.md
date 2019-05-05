@@ -89,6 +89,21 @@ You can mix them, and `not` can be combined with any of them:
 }
 ```
 
+You can also use `limit` and `offset` to control the results.
+
+```javascript
+{
+  User : {
+    name : 'John Doe',
+    contacts : {
+      limit: 10,
+      offset: 10,
+      get: ['name'],
+    }
+  }
+}
+```
+
 ## Updating the database
 
 ### Updating data
