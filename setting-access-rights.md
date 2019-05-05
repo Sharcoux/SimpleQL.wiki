@@ -158,7 +158,7 @@ The query function provided can be used to make SimpleQL requests to the databas
 **Example**
 
 ```javascript
-//This rule will controle 
+//This rule will controle read access to Comments made in a Feed.
 function commentRule({tables, tableName}) {
   return ({query, object, authId, request}) => {
     //In case of message creation, the feed might not exist yet but we don't mind reading the data anyway
