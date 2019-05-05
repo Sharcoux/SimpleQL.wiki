@@ -66,6 +66,7 @@ If you need to provide more details, you can use an object to describe your data
 
 **Example:**
 
+```javascript
     const Comment = {
       content: 'text',
       title: {
@@ -75,6 +76,7 @@ If you need to provide more details, you can use an object to describe your data
         defaultValue : null,
       },
     }
+```
 
 ## Indexes
 
