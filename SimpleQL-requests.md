@@ -45,7 +45,7 @@ Only the fields containing primitive values are retrieved. If you want to go dee
 
 ## More complex research
 
-You can use `not`, `like`, `gt`, `ge`, `lt`, `le`, `<`, `>`, `<=`, `>=`, `~`, `!` properties to make more complex researches in the database *(`gt`, `ge`, `lt` and `le` respectively stand for `greater than`, `greater or equal`, `less than` and `less or equal`)*.
+You can use `not`, `like`, `gt`, `ge`, `lt`, `le`, `<`, `>`, `<=`, `>=`, `~`, `!` properties to make more complex researches in the database *(`gt`, `ge`, `lt` and `le` respectively stand for `greater than`, `greater or equal`, `less than` and `less or equal`. `~` stands for `like` and `!` stands for `not`)*.
 
 ```javascript
 {
