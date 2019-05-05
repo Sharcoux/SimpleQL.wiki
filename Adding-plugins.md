@@ -181,7 +181,10 @@ This is a boolean indicating if the current request is being executed with admin
 
 ### query
 
-This is a function that make you able to 
+The query function provided can be used to make SimpleQL requests to the database. This function takes 2 parameters: the SimpleQL request, and an optional object having the following properties:
+
+ * **admin** *(boolean : default false)* : indicate that the request should be made with admin credentials. Be careful, this will ignore all access rules.
+ * **readOnly** *(boolean : default false)* : indicate that the request should only read data and is not allowed to make any change to the database.
 
 ### update
 
