@@ -4,6 +4,7 @@
 
 You need to provide the database information needed to establish a connexion to your database. This is what it should look like:
 
+```javascript
     const database = {
       user: 'root',             // the login to access your database
       password: 'password',     // the password to access your database
@@ -13,6 +14,7 @@ You need to provide the database information needed to establish a connexion to 
       database: 'simpleql',     // the name of your database
       create : true,            // we require to overwrite any pre-existing database with the same name
 };
+```
 
 ## types
 
