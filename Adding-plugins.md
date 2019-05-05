@@ -66,16 +66,133 @@ A plugin consist in an object containing the following optional properties:
 
 ### Prerequisite
 
+This should be a function taking the tables as a parameter. It should then return a Promise that would reject if the plugin configuration is wrong given the provided tables. For instance, if the `userTable` that have been provided upon creation is actually not present in the `tables` object.
+
+```function preRequisite(tables) { return Promise.resolve(); }```
+
 ### middleware
+
+This is exactly an express middleware.
+
+```function middleware(req, res, next) { return Promise.reject().catch(next).then(() => next()); }```
 
 ### onRequest
 
+This is an object describing all the functions that should be called when a request starts on any table. It will receive the [onEvent parameters](#onevent-parameters) as second parameter.
+
+```javascript
+const onRequest = {
+    User : (request, {parent, query, update, isAdmin}) => Promise.resolve()
+}
+```
+
 ### onCreation
+
+This is an object describing all the functions that should be called when an object is created inside any table. It will receive the [onEvent parameters](#onevent-parameters) as second parameter.
+
+```javascript
+const onCreation = {
+    User : (createdObject, {parent, query, update, isAdmin}) => Promise.resolve()
+}
+```
 
 ### onDeletion
 
+This is an object describing all the functions that should be called when an object is deleted from any table. It will receive the [onEvent parameters](#onevent-parameters) as second parameter.
+
+```javascript
+const onDeletion = {
+    User : (deletedObjectsArray, {parent, query, update, isAdmin}) => Promise.resolve()
+}
+```
+
 ### onResult
 
+This is an object describing all the functions that should be called when a request has been fully executed in any table. It will receive the [onEvent parameters](#onevent-parameters) as second parameter.
+
+```javascript
+const onResult = {
+    User : (results, {parent, query, update, isAdmin}) => Promise.resolve()
+}
+```
+
 ### errorHandler
+
+## onEvent parameter
+
+The onEvent parameter consist of an object containing the following properties
+
+ * **parent** : The parent of the request currently being executed.
+ * **isAdmin** : A boolean indicating if the current request is being executed as an administrator.
+ * **query** : A function that you can use to make a SimpleQL query to the database.
+ * **update** : A function that makes you able to edit one of the parameters of the request execution
+
+### parent
+
+This is the parent of the current request part.
+
+Consider the following request:
+
+```javascript
+    {
+      Feed : {
+        participants : [
+          { email : 'user1@email.com' },
+          { email : 'user2@email.com' },
+        ],
+        comments : {
+          add : {
+            create : true,
+            content : 'test',
+            title : 'Test',
+            author: {
+              email : 'user2@email.com',
+            }
+          }
+        }
+      }
+    }
+```
+
+This request will create a comment inside the `Comment` table, and add this comment to the Feed table. The `parent` of the `Comment` request is the `Feed` request. This will be the value of `parent`:
+
+```javascript
+      {
+        participants : [
+          { email : 'user1@email.com' },
+          { email : 'user2@email.com' },
+        ],
+        comments : {
+          add : {
+            create : true,
+            content : 'test',
+            title : 'Test',
+            author: {
+              email : 'user2@email.com',
+            }
+          }
+        }
+      }
+```
+
+### isAdmin
+
+This is a boolean indicating if the current request is being executed with admin rights. You can use this to avoid looping into your event handler. Especially for `onRequest` and `onResult`
+
+### query
+
+This is a function that make you able to 
+
+### update
+
+This function makes you able to change some parameters of the request execution. Right now, the only parameter that you can change is the `authId`.
+
+For instance:
+
+    update('authId', privateKey)
+
+This would make the complete request being executed as `admin`. (this should be avoided at all cost!)
+
+
 
 
