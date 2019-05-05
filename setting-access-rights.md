@@ -25,9 +25,13 @@ Moreover, the following rules can be provided:
 
 ## Rules
 
+### all
+
+The `all` rule will grant access to no anyone. This is the default behaviour.
+
 ### none
 
-The `none` object will grant access to no one. The only way to access or edit the data would be to use the `privateKey` of the server (see setup access to database).
+The `none` rule will grant access to no one. The only way to access or edit the data would be to use the `privateKey` of the server (see setup access to database).
 
 All tables will automatically include a `reservedId` property with `write` access set to `none`.
 
@@ -40,8 +44,8 @@ The `is` function will grant access to people whose `id` is the same as the `fie
 **Example**
 
 ```
-import { is, none } from 'simple-ql';
-{
+const { is, none } = require('simple-ql');
+const rules = {
   User: {
     pseudo : {
       write : is('self'), //Only the user can change their own name
@@ -79,6 +83,8 @@ See below for an example.
 The `member` function will grant access to people whose `id` denote an entity that belongs to the `field` array property. The `id` is decoded from the JWT token received with the request.
 
 ```
+const { is, not, member, and } = require('simple-ql');
+const rules = {
   User : {
     contacts : {
       add : and(
@@ -87,6 +93,7 @@ The `member` function will grant access to people whose `id` denote an entity th
       )
     }
   }
+}
 ```
 
 ### count(field, constraints)
@@ -106,6 +113,8 @@ Those 3 parameters are optional, but there must at least be one parameter provid
 **Example**
 
 ```
+const { none, count, member, and } = require('simple-ql');
+const rules = {
   Feed : {
     participants: {
       add : none,           //Once the feed is created, no one can add participants
@@ -117,4 +126,58 @@ Those 3 parameters are optional, but there must at least be one parameter provid
       count('participants', { amount: 2 }) //When creating a Feed, the amount of participants must equal 2
     ),
   }
+```
+
+## Creating your own rule
+
+Of course, you will probably need to configure some custom rules that cannot be expressed with the rules we are currently providing. In this case, you can create your own rule.
+
+The rule should be a function taking an object as parameter, and returning a function.
+
+The parameter object will have the following properties:
+
+ * **tables** : The tables as they were created (see prepare your tables)
+ * **tableName** : The name of the current table
+
+The function returned by the rule should take an object as parameter with the following properties:
+
+ * **authId** : The id used to identify the user making the request.
+ * **request** : The portion of the request relative to the current table.
+ * **object** : The result of this portion of the request.
+ * **query** : A function that can make a SimpleQL query to the database (see query).
+
+This function should return a promise that would resolve if the user is allowed to execute this request, and reject if the user should be denied access.
+
+### query function
+
+The query function provided can be used to make SimpleQL requests to the database. This function takes 2 parameters: the SimpleQL request, and an optional object having the following properties:
+
+ * **admin** *(boolean : default false)* : indicate that the request should be made with admin credentials. Be careful, this will ignore all access rules.
+ * **readOnly** *(boolean : default false)* : indicate that the request should only read data and is not allowed to make any change to the database.
+
+**Example**
+
+```
+//This rule will controle 
+function commentRule({tables, tableName}) {
+  return ({query, object, authId, request}) => {
+    //In case of message creation, the feed might not exist yet but we don't mind reading the data anyway
+    if(request.create) return Promise.resolve();
+    //We want to make sure that only participants of a feed can read the messages from that feed.
+    return query({
+      //We look for feeds containing that comment, and the author as participant
+      Feed: {
+        comments: { reservedId : object.reservedId },
+        participants: {
+          reservedId : authId,
+        }
+      }
+    },
+    //We give admin rights to this request to be able to read the data from the database, but we set readOnly mode to be safer.
+    { admin: true, readOnly : true }).then(results => {
+      //If we found no Feed matching the request, we reject the access to the message.
+      return results.Feed.length>0 ? Promise.resolve() : Promise.reject('Only feed participants can read message content');
+    });
+  };
+}
 ```
