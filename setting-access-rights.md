@@ -43,7 +43,7 @@ The `is` function will grant access to people whose `id` is the same as the `fie
 
 **Example**
 
-```
+```javascript
 const { is, none } = require('simple-ql');
 const rules = {
   User: {
@@ -82,7 +82,7 @@ See below for an example.
 
 The `member` function will grant access to people whose `id` denote an entity that belongs to the `field` array property. The `id` is decoded from the JWT token received with the request.
 
-```
+```javascript
 const { is, not, member, and } = require('simple-ql');
 const rules = {
   User : {
@@ -112,7 +112,7 @@ Those 3 parameters are optional, but there must at least be one parameter provid
 
 **Example**
 
-```
+```javascript
 const { none, count, member, and } = require('simple-ql');
 const rules = {
   Feed : {
@@ -157,7 +157,7 @@ The query function provided can be used to make SimpleQL requests to the databas
 
 **Example**
 
-```
+```javascript
 //This rule will controle 
 function commentRule({tables, tableName}) {
   return ({query, object, authId, request}) => {
