@@ -4,13 +4,14 @@
 
 This is what a table should look like during table creation:
 
+```javascript
     const User = {
       name : 'string/20',
       age : 'integer',
       mentor : User,
       contacts : [User],
     }
-
+```
 
 Each column of your table will be represented as a property of an object representing the table.
 
@@ -43,23 +44,25 @@ You can provide a string containing the **data type** optionally followed by the
 
 **Example:**
 
+```javascript
     const User = {
       pseudo: 'string/25',
       email: 'string/40',
       password: 'binary/64',
       salt: 'binary/16',
     }
+```
 
 ### The object form
 
 If you need to provide more details, you can use an object to describe your data type. In this cas, you can provide the following parameters:
 
- * data type (one of: string, integer, float, double, decimal, date, dateTime, boolean, text, binary)
- * length (in byte)
- * unsigned (boolean : default false)
- * notNull (boolean : default false)
- * defaultValue
- * autoIncrement (boolean : default false)
+ * **data type** (one of: string, integer, float, double, decimal, date, dateTime, boolean, text, binary)
+ * **length** (in byte)
+ * **unsigned** (boolean : default false)
+ * **notNull** (boolean : default false)
+ * **defaultValue**
+ * **autoIncrement** (boolean : default false)
 
 **Example:**
 
@@ -85,31 +88,34 @@ You can provide a string containing the **column name** of the index, optionally
 
 Valid types are:
 
- * fulltext
- * unique
- * spatial
+ * **fulltext**
+ * **unique**
+ * **spatial**
 
 **Example:**
 
+```javascript
     const User = {
       pseudo: 'string/40',
       description: 'text',
       creation: 'date',
       index : ['creation', 'description/fulltext', 'pseudo/unique/8'],
     }
+```
 
 ### The object form
 
 If you need to provide more details, you can use an object to describe your data type. In this cas, you can provide the following parameters:
 
- * column
- * type (one of: unique, fulltext, spatial, undefined. Default: undefined)
- * length (in byte)
+ * **column**
+ * **type** (one of: unique, fulltext, spatial, undefined. Default: undefined)
+ * **length** (in byte)
 
 You can generate an index over multiple columns. In this case, you must use the object form and provide a table for `column` and optionally for `length`.
 
 **Example:**
 
+```javascript
     const User = {
       firstname: 'string/40',
       lastname: 'string/40',
@@ -126,6 +132,7 @@ You can generate an index over multiple columns. In this case, you must use the 
         },
       ]
     }
+```
 
 ## Self-references / Cross references between tables
 
@@ -135,10 +142,11 @@ If you get the following message:
 
 This means that you tried to create a reference between tables at a moment when the target table was not yet defined. In the previous example, this is how we should have defined our table:
 
+```javascript
     const User = {
       name : 'string/20',
       age : 'integer',
     }
     User.mentor = User;
     User.contacts = [User];
-
+```
