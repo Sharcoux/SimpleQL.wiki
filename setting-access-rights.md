@@ -2,6 +2,17 @@
 
 For each element you want to manage access, you need to provide a function `read` and a function `write` that will manage respectively the rights to access or to modify that element. We provide 3 basic management high order functions: `is`, `member`, and `none`. If nothing is provided, the data is reputed public.
 
+Moreover, the following rules can be provided:
+
+### For each table:
+
+ * **read** : Who can read the data of this table. This rule can be overwritten by column rules
+ * **write** : Who can edit the data of this table. This rule can be overwritten by column rules
+ * **create** : Who can create elements inside of this table
+ * **delete** : Who can delete elements from this table
+
+## Rules
+
 ### none
 
 The `none` object will grant access to no one. The only way to access or edit the data would be to use the `privateKey` of the server (see setup access to database).
