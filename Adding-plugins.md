@@ -72,7 +72,7 @@ This should be a function taking the tables as a parameter. It should then retur
 
 ### middleware
 
-This is exactly an express middleware.
+This is exactly an [express middleware](https://expressjs.com/en/guide/using-middleware.html).
 
 ```function middleware(req, res, next) { return Promise.reject().catch(next).then(() => next()); }```
 
@@ -117,6 +117,11 @@ const onResult = {
 ```
 
 ### errorHandler
+
+This is an [express errorHandler](https://expressjs.com/en/guide/error-handling.html).
+
+```function middleware(err, req, res, next) { return next(err); }```
+
 
 ## onEvent parameter
 
