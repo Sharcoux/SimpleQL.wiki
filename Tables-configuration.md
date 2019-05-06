@@ -19,7 +19,7 @@ The properties value can be:
 * **a string** denoting the data type of your table, and an optional size parameter. Otherwise, the default size will be used ([see data types](#data-types))
 * **an object** that will describe the data type with more details ([see data types](#data-types))
 * **one of the tables** that you already have defined ([see self-references / cross-references](#self-references--cross-references-between-tables))
-* **an array** containing one of the tables that you have previously defined ([see self-references / cross-references](#self-references--cross-references-between-tables))
+* **an array containing one of the tables** that you have previously defined ([see self-references / cross-references](#self-references--cross-references-between-tables))
 
 ## Data types
 
