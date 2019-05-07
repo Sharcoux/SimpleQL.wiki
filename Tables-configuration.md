@@ -39,7 +39,7 @@ Inside your table object, to each column name, you must associate a data type. C
  * text
  * binary
  * varbinary
- * varchar *(synonym for **string**)*
+ * varchar *(synonymous: **string**)*
  * json
 
   const acceptedTypes = ['string', 'integer', 'float', 'double', 'decimal', 'date', 'dateTime', 'time', 'year', 'boolean', 'char', 'text', 'binary', 'varbinary', 'varchar', 'json', ];
