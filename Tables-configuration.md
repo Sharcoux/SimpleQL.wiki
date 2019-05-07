@@ -32,9 +32,18 @@ Inside your table object, to each column name, you must associate a data type. C
  * decimal
  * date
  * dateTime
+ * time
+ * year
  * boolean
+ * char
  * text
  * binary
+ * varbinary
+ * varchar *(synonym for **string**)*
+ * json
+
+  const acceptedTypes = ['string', 'integer', 'float', 'double', 'decimal', 'date', 'dateTime', 'time', 'year', 'boolean', 'char', 'text', 'binary', 'varbinary', 'varchar', 'json', ];
+
 
 There are 2 ways to express a data type:
 
