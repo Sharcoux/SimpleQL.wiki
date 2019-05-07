@@ -1,8 +1,10 @@
 # Adding plugins
 
-You can add plugins that we provide, or create your own if you like.
+To handle server-side logic and custom behaviours, you can add plugins that we provide, or create your own if you like.
 
 ## Provided plugins
+
+Only one plugin is currently available. More are coming!
 
 ### Login
 
@@ -49,6 +51,17 @@ You will receive a SimpleQL response of this type
     jwt : 'jwt token',
   }
 }
+```
+
+## Express middleware and error handler
+
+As a matter of facts, you can also provide [express middleware](https://expressjs.com/en/guide/using-middleware.html) and an [error handler](https://expressjs.com/en/guide/error-handling.html) directly when creating the server. They will be merged with the plugins middlewares.
+
+```javascript
+const middleware = (req, res, next) => next();
+const middlewares = [middleware];
+const errorHandler = (err, req, res, next) => next(err);
+createServer({port : 80, tables, database, rules, plugins, middlewares, errorHandler});
 ```
 
 ## Create your own plugin
