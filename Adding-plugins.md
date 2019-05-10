@@ -20,7 +20,7 @@ The login plugin takes an object parameter containing 4 properties:
 **Example**
 
 ```javascript
-const { login : { loginPlugin } } = require('simpleql');
+const { login : { loginPlugin } } = require('simple-ql');
 const plugins = [
   loginPlugin({
     login: 'email',
